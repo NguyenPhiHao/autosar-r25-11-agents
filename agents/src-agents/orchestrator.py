@@ -10,30 +10,42 @@ from google.genai import types
 from file_parser import parse_and_write_files
 from pdf_chunker import extract_pdf_text
 
-# Layout:
-#   <REPO_ROOT>/
-#     ├── .env
-#     ├── agents/
-#     │   ├── prompts/
-#     │   ├── src/
-#     │   ├── docs/
-#     │   └── state/
-#     └── autosar/
-#         └── STM32F407VG/
-
+# Paths aligned strictly with agents/prompts-sys/00_system_repo.md
 AGENTS_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = AGENTS_DIR.parent
-PROMPTS_DIR = AGENTS_DIR / "prompts"
-DOCS_DIR = AGENTS_DIR / "docs"
+
+ENV_FILE = REPO_ROOT / "env" / ".env"
+PROMPTS_SYS_DIR = AGENTS_DIR / "prompts-sys"
+PROMPTS_AGENTS_DIR = AGENTS_DIR / "prompts-agents"
+PROMPTS_R25_DIR = AGENTS_DIR / "prompts-autosar-r25-11"
+DOCS_AUTOSAR_DIR = AGENTS_DIR / "autosar-docs" / "docs-autosar" / "autosar_r25_11"
+DOCS_MCU_DIR = AGENTS_DIR / "autosar-docs" / "docs-microcontrller"
 STATE_DIR = AGENTS_DIR / "state"
-AUTOSAR_OUT_DIR = REPO_ROOT / "autosar"
+AUTOSAR_OUT_DIR = REPO_ROOT / "autosar-r25-11"
 
 
 def load_prompt(filename: str) -> str:
-    path = PROMPTS_DIR / filename
+    path = PROMPTS_AGENTS_DIR / filename
     if not path.exists():
         raise FileNotFoundError(f"Missing prompt file: {path}")
     return path.read_text(encoding="utf-8")
+
+
+def load_module_layer_prompt(module: str, layer: str) -> str:
+    """Optionally load module-specific layer prompt from prompts-autosar-r25-11/."""
+    mod = module.lower()
+    folder_map = {
+        "HLD": PROMPTS_R25_DIR / "autosar-HLD" / f"{mod}-autosar-HLD",
+        "IPC": PROMPTS_R25_DIR / "autosar-IPC" / f"{mod}-autosar-IPC",
+        "IP": PROMPTS_R25_DIR / "autosar-IP" / f"{mod}-autosar-IP",
+    }
+    target = folder_map.get(layer.upper())
+    if target and target.is_dir():
+        parts = [p.read_text(encoding="utf-8", errors="replace") for p in sorted(target.glob("*.md"))]
+        return "\n\n".join(parts)
+    if target and target.is_file():
+        return target.read_text(encoding="utf-8", errors="replace")
+    return ""
 
 
 def render(template: str, variables: dict[str, str]) -> str:
@@ -62,12 +74,12 @@ def read_text_if_exists(path: Path | None, fallback: str = "[MISSING_IN_CONTEXT]
 
 
 def main() -> None:
-    load_dotenv(REPO_ROOT / ".env")
+    load_dotenv(ENV_FILE)
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     model = os.getenv("GEMINI_MODEL", "gemini-2.5-pro").strip()
 
     if not api_key or api_key == "your_api_key_here":
-        raise SystemExit("GEMINI_API_KEY is missing or still placeholder in .env")
+        raise SystemExit(f"GEMINI_API_KEY is missing or placeholder in {ENV_FILE}")
 
     parser = argparse.ArgumentParser(description="AUTOSAR R25-11 Multi-Agent Pipeline")
     parser.add_argument("--module", required=True, help="Module name, e.g. Dio, Port, Mcu")
@@ -77,11 +89,11 @@ def main() -> None:
         default="1",
         help="Pipeline step (1=Spec, 2=Arch, 3=Code, 4=Review, 5=Test/RTM, all=1->5)",
     )
-    parser.add_argument("--sws-pdf", type=Path, help="Path to AUTOSAR R25-11 SWS PDF")
+    parser.add_argument("--sws-pdf", type=Path, help="PDF filename or path under autosar_r25_11/")
     parser.add_argument("--sws-pages", default="1-50", help="Page range for SWS PDF, e.g. 10-45")
-    parser.add_argument("--rm-pdf", type=Path, default=DOCS_DIR / "rm0090.pdf", help="Path to rm0090.pdf")
+    parser.add_argument("--rm-pdf", type=Path, default=DOCS_MCU_DIR / "rm0090.pdf", help="Path to rm0090.pdf")
     parser.add_argument("--rm-pages", default="1-10", help="Page range for rm0090.pdf, e.g. 268-286")
-    parser.add_argument("--svd", type=Path, default=DOCS_DIR / "STM32F407.svd", help="Path to STM32F407.svd")
+    parser.add_argument("--svd", type=Path, default=DOCS_MCU_DIR / "STM32F407.svd", help="Path to STM32F407.svd")
     parser.add_argument("--layer", default="ALL", help="Target layer for step 3 (IP_MCAL, IPC_MCAL, HLD-MCAL, Config, ALL)")
     parser.add_argument("--build-log", type=Path, help="Optional compiler log file for step 4")
     args = parser.parse_args()
@@ -96,6 +108,10 @@ def main() -> None:
     AUTOSAR_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     system_prompt = load_prompt("00_system_master.md")
+    repo_tree_note = read_text_if_exists(PROMPTS_SYS_DIR / "00_system_repo.md", "")
+    if repo_tree_note:
+        system_prompt += "\n\n## REPOSITORY STRUCTURE (00_system_repo.md)\n```\n" + repo_tree_note + "\n```"
+
     client = genai.Client(api_key=api_key)
 
     spec_file = mod_state / "01_spec_r25_11.md"
@@ -107,14 +123,19 @@ def main() -> None:
     steps = ["1", "2", "3", "4", "5"] if args.step == "all" else [args.step]
 
     if "1" in steps:
-        if not args.sws_pdf or not args.sws_pdf.exists():
+        sws_path = args.sws_pdf
+        if sws_path and not sws_path.exists():
+            alt = DOCS_AUTOSAR_DIR / sws_path.name
+            if alt.exists():
+                sws_path = alt
+        if not sws_path or not sws_path.exists():
             raise SystemExit(
-                f"Step 1 requires --sws-pdf pointing to an existing AUTOSAR R25-11 PDF.\n"
-                f"Put your PDF inside: {DOCS_DIR / 'autosar_r25_11'}"
+                f"Step 1 requires an existing AUTOSAR R25-11 PDF.\n"
+                f"Place your PDF inside: {DOCS_AUTOSAR_DIR}"
             )
         s, e = parse_range(args.sws_pages)
         print(f"[Agent 1] Extracting R25-11 spec for {module} (pages {s}-{e})...")
-        sws_text = extract_pdf_text(args.sws_pdf, s, e)
+        sws_text = extract_pdf_text(sws_path, s, e)
         prompt = render(load_prompt("01_spec_extractor.md"), {
             "MODULE_NAME": module,
             "AUTOSAR_SWS_CONTEXT": sws_text,
@@ -143,11 +164,21 @@ def main() -> None:
 
     if "3" in steps:
         print(f"[Agent 3] Generating C code ({args.layer}) for {module}...")
+        extra_layer_notes = []
+        for lyr in ("IP", "IPC", "HLD"):
+            if args.layer.upper() == "ALL" or lyr in args.layer.upper():
+                note = load_module_layer_prompt(module, lyr)
+                if note:
+                    extra_layer_notes.append(f"### Module Prompt ({lyr})\n{note}")
+        arch_ctx = read_text_if_exists(arch_file)
+        if extra_layer_notes:
+            arch_ctx += "\n\n" + "\n\n".join(extra_layer_notes)
+
         prompt = render(load_prompt("03_code_generator.md"), {
             "MODULE_NAME": module,
             "TARGET_LAYER": args.layer,
             "SPEC_SHEET_OUTPUT": read_text_if_exists(spec_file),
-            "ARCHITECTURE_OUTPUT": read_text_if_exists(arch_file),
+            "ARCHITECTURE_OUTPUT": arch_ctx,
             "COMMON_HEADERS_CONTEXT": "[MISSING_IN_CONTEXT: supply Std_Types.h/Det.h if needed]",
         })
         result = call_gemini(client, model, system_prompt, prompt)

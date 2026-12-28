@@ -8,10 +8,18 @@ F:\autosar-r25-11-agents\
 │   ├── requirements.txt          # Danh sách thư viện Python
 │   └── .venv\                    # Môi trường ảo Python (bị .gitignore chặn)
 │
+├── docs\                         # Tài liệu chuẩn AUTOSAR & Vi điều khiển
+│   ├── docs-autosar\
+│   │   └── autosar_r25_11\
+│   │       └── 04-MCAL\          # Đặt PDF AUTOSAR Classic R25-11 SWS tại đây
+│   └── docs-microcontrller\
+│       ├── rm0090.pdf
+│       └── STM32F407.svd
+│
 ├── agents\                       # Toàn bộ hệ thống AI Agents
 │   ├── prompts-sys\
-│   │   ├── 00_system_repo.md
-|   |
+│   │   └── 00_system_repo.md
+│   │
 │   ├── prompts-agents\
 │   │   ├── 00_system_master.md
 │   │   ├── 01_spec_extractor.md
@@ -22,33 +30,24 @@ F:\autosar-r25-11-agents\
 │   │
 │   ├── src-agents\
 │   │   ├── orchestrator.py
+│   │   ├── tree_builder.py
 │   │   ├── pdf_chunker.py
 │   │   └── file_parser.py
 │   │
-│   ├── autosar-docs\
-│   │   ├── docs-autosar\
-|   │   │   ├── autosar_r25_11\       # Đặt PDF AUTOSAR Classic R25-11 tại đây
-|   │   |
-│   │   └── docs-microcontrller\
-|   │       ├── rm0090.pdf            # (bị .gitignore chặn)
-|   │       └── STM32F407.svd
-|   │
 │   ├── prompts-autosar-r25-11\
 │   │   ├── autosar-HLD\
-|   │   │   ├── port-autosar-HLD
-|   │   │   ├── dio-autosar-HLD
-|   │   │
+│   │   │   ├── port-autosar-HLD\
+│   │   │   └── dio-autosar-HLD\
 │   │   ├── autosar-IPC\
-|   │   │   ├── port-autosar-IPC
-|   │   │   ├── dio-autosar-IPC
-|   │   │
-│   │   ├── autosar-IP\
-|   │   │   ├── port-autosar-IP
-|   │   │   ├── dio-autosar-IP
-|   │
+│   │   │   ├── port-autosar-IPC\
+│   │   │   └── dio-autosar-IPC\
+│   │   └── autosar-IP\
+│   │       ├── port-autosar-IP\
+│   │       └── dio-autosar-IP\
+│   │
 │   └── state\
 │       └── .gitkeep              # Lưu Spec Sheet, Arch, Review, RTM theo module
 │
-└── autosar-r25-11\                      # Toàn bộ mã nguồn C/H AUTOSAR R25-11
+└── autosar-r25-11\               # Toàn bộ mã nguồn C/H AUTOSAR R25-11
     ├── .gitkeep
-    └── STM32F407VG_R25-11\       # Nơi chứa mã nguồn firmware STM32F407VG
+    └── STM32F407VG\              # Nơi chứa mã nguồn firmware STM32F407VG

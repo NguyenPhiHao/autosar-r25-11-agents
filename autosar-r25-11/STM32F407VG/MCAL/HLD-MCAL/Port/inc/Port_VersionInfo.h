@@ -1,16 +1,15 @@
 /**
  * ====================================================================================================================
- *  Project Name        : AUTOSAR MCAL
- *  Microcontrollers    : STM32F407VG
- *  Technical Reference : AUTOSAR_CP_SWS_PortDriver.pdf (R25-11)
- *  Author              : HaoNP
- *  Company             : H-Car Autosar Technology Inc.
+ * Project Name     : AUTOSAR MCAL
+ * Microcontrollers : STM32F407VG
+ * Technical Ref    : AUTOSAR_CP_SWS_PortDriver.pdf (R25-11)
+ * File Name        : Port_VersionInfo.h
+ * Module           : Port
+ * Author           : HaoNP
+ * Company          : H-Car Autosar Technology Inc.
  * ====================================================================================================================
- *  REVISION CONTROL HISTORY
- *  -------------------------------------------------------------------------------------------------------------------
- *  Version | Date       | Author | Change Description
- *  -------------------------------------------------------------------------------------------------------------------
- *  1.0.0   | 01/01/2026 | HaoNP  | Initial creation for AUTOSAR Classic R25-11 Port Driver.
+ * @file    Port_VersionInfo.h
+ * @brief   Module metadata and AUTOSAR release version definitions for Port Driver.
  * ====================================================================================================================
  */
 
@@ -21,35 +20,36 @@
 extern "C" {
 #endif
 
-/*====================================================================================================================
- *                                                    INCLUDES
- *====================================================================================================================*/
+/* ====================================================================================================================
+ *                                           VERSION & METADATA CONSTANTS
+ * ==================================================================================================================== */
 
-/*====================================================================================================================
- *                                             SOURCE FILE VERSION INFORMATION
- *====================================================================================================================*/
-#define PORT_VENDOR_ID                      (0x0FU)
-#define PORT_MODULE_ID                      (0x7CU)  /* 124U in decimal: Port BSW Module ID */
+/** @brief Vendor ID based on AUTOSAR allocations */
+#define PORT_VENDOR_ID                     (0x000FU)
 
-#define PORT_AR_RELEASE_MAJOR_VERSION       (25U)
-#define PORT_AR_RELEASE_MINOR_VERSION       (11U)
-#define PORT_AR_RELEASE_REVISION_VERSION    (0U)
+/** @brief AUTOSAR BSW Module ID for Port Driver (Standard ID: 124 = 0x7C) */
+#define PORT_MODULE_ID                     (0x007CU)
 
-#define PORT_SW_MAJOR_VERSION               (0x01U)
-#define PORT_SW_MINOR_VERSION               (0x00U)
-#define PORT_SW_PATCH_VERSION               (0x00U)
+/** @brief AUTOSAR Specification Release Major Version */
+#define PORT_AR_RELEASE_MAJOR_VERSION      (25U)
 
-/*====================================================================================================================
- *                                              FILE VERSION CHECK
- *====================================================================================================================*/
+/** @brief AUTOSAR Specification Release Minor Version */
+#define PORT_AR_RELEASE_MINOR_VERSION      (11U)
 
-/*====================================================================================================================
- *                                                   LOCAL MACROS
- *====================================================================================================================*/
+/** @brief AUTOSAR Specification Release Revision Version */
+#define PORT_AR_RELEASE_REVISION_VERSION   (0U)
+
+/** @brief Module Software Implementation Major Version */
+#define PORT_SW_MAJOR_VERSION              (1U)
+
+/** @brief Module Software Implementation Minor Version */
+#define PORT_SW_MINOR_VERSION              (0U)
+
+/** @brief Module Software Implementation Patch Version */
+#define PORT_SW_PATCH_VERSION              (0U)
 
 #ifdef __cplusplus
 }
 #endif
 
 #endif /* PORT_VERSIONINFO_H */
-/* EOF Port_VersionInfo.h */

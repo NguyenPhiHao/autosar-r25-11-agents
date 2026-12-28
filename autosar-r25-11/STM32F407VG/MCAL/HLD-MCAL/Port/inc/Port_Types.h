@@ -1,16 +1,15 @@
 /**
  * ====================================================================================================================
- *  Project Name        : AUTOSAR MCAL
- *  Microcontrollers    : STM32F407VG
- *  Technical Reference : AUTOSAR_CP_SWS_PortDriver.pdf (R25-11)
- *  Author              : HaoNP
- *  Company             : H-Car Autosar Technology Inc.
+ * Project Name     : AUTOSAR MCAL
+ * Microcontrollers : STM32F407VG
+ * Technical Ref    : AUTOSAR_CP_SWS_PortDriver.pdf (R25-11)
+ * File Name        : Port_Types.h
+ * Module           : Port
+ * Author           : HaoNP
+ * Company          : H-Car Autosar Technology Inc.
  * ====================================================================================================================
- *  REVISION CONTROL HISTORY
- *  -------------------------------------------------------------------------------------------------------------------
- *  Version | Date       | Author | Change Description
- *  -------------------------------------------------------------------------------------------------------------------
- *  1.0.0   | 01/01/2026 | HaoNP  | Initial creation for AUTOSAR Classic R25-11 Port Types.
+ * @file    Port_Types.h
+ * @brief   Type definitions and structures for the AUTOSAR Port Driver.
  * ====================================================================================================================
  */
 
@@ -21,46 +20,75 @@
 extern "C" {
 #endif
 
-/*====================================================================================================================
- *                                                    INCLUDES
- *====================================================================================================================*/
+/* ====================================================================================================================
+ *                                                 INCLUDES
+ * ==================================================================================================================== */
 #include "Std_Types.h"
 #include "Port_Ipc_Types.h"
 
-/*====================================================================================================================
- *                                             SOURCE FILE VERSION INFORMATION
- *====================================================================================================================*/
-
-/*====================================================================================================================
- *                                              FILE VERSION CHECK
- *====================================================================================================================*/
-
-/*====================================================================================================================
- *                                                   LOCAL MACROS
- *====================================================================================================================*/
-
-/*====================================================================================================================
- *                                                  TYPEDEFS
- *====================================================================================================================*/
+/* ====================================================================================================================
+ *                                            TYPE DEFINITIONS
+ * ==================================================================================================================== */
 
 /**
- * @brief   Driver internal initialization state.
+ * @brief Port Driver internal module initialization state.
  */
 typedef enum
 {
-    PORT_STATE_UNINITIALIZED = 0x00U,
-    PORT_STATE_INITIALIZED   = 0x01U
+    PORT_STATE_UNINIT = 0x00U,  /**< Driver is not initialized */
+    PORT_STATE_INIT   = 0x01U   /**< Driver is initialized */
 } Port_ModuleStateType;
 
 /**
- * @brief   Type of the external data structure containing the initialization data for the PORT Driver.
- * @details Covers overall configuration set including core index mapping and IPC configuration pointer.
- * @implements SWS_Port_00072, SWS_Port_00073, SWS_Port_00228
+ * @brief Symbolic name / identifier representing a pin.
+ * @implements SWS_Port_00229
+ */
+typedef uint16 Port_PinType;
+
+/**
+ * @brief Possible direction of a port pin.
+ * @implements SWS_Port_00230
+ */
+typedef enum
+{
+    PORT_PIN_IN  = 0x00U,       /**< Sets port pin as input */
+    PORT_PIN_OUT = 0x01U        /**< Sets port pin as output */
+} Port_PinDirectionType;
+
+/**
+ * @brief Pin mode type representing alternative functions and port configurations.
+ * @implements SWS_Port_00231
+ */
+typedef uint8 Port_PinModeType;
+
+/**
+ * @brief Pin specific configuration parameter structure.
+ * @implements ECUC_Port_00118
  */
 typedef struct
 {
-    const Port_Ipc_ConfigType *PortIpcConfig_ptr;  /**< Pointer to Port IPC hardware configuration set */
-    const uint8               *CoreList_ptr;       /**< Pointer to Core allocation map */
+    Port_PinType          PinId;                    /**< Numerical ID of the pin */
+    Port_PinDirectionType Direction;                /**< Initial pin direction */
+    boolean               DirectionChangeable;      /**< Direction changeable during runtime */
+    Port_PinModeType      InitialMode;              /**< Initial operating mode */
+    boolean               ModeChangeable;           /**< Mode changeable during runtime */
+    uint8                 InitialLevel;             /**< Initial logic level for output */
+    Port_Ip_PortType      HwPort;                   /**< Physical hardware port instance */
+    uint8                 HwPin;                    /**< Physical pin index (0..15) */
+    Port_Ip_PullType      PullConfig;               /**< Pull-up / pull-down configuration */
+    Port_Ip_SpeedType     SpeedConfig;              /**< Slew-rate / speed configuration */
+    uint8                 AlternateFunction;        /**< Alternate function index (AF0..AF15) */
+} Port_PinConfigType;
+
+/**
+ * @brief External data structure containing the initialization data for the Port Driver.
+ * @implements SWS_Port_00228
+ */
+typedef struct
+{
+    uint16                    NumberOfPins;         /**< Total number of configured port pins */
+    const Port_PinConfigType* PinConfigPtr;         /**< Pointer to array of pin configuration */
+    const void*               CoreList_ptr;         /**< Multi-core configuration reference */
 } Port_ConfigType;
 
 #ifdef __cplusplus
@@ -68,4 +96,3 @@ typedef struct
 #endif
 
 #endif /* PORT_TYPES_H */
-/* EOF Port_Types.h */

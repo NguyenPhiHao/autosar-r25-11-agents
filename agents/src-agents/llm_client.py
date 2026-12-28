@@ -8,7 +8,7 @@ from config import DEFAULT_FALLBACK_MODELS
 
 
 class GeminiRunner:
-    """Wrapper around google-genai with automatic retry and model fallback."""
+    """Wrapper around google-genai with retry, fallback, and token-usage logging."""
 
     def __init__(self, api_key: str, primary_model: str, system_prompt: str) -> None:
         self.client = genai.Client(api_key=api_key)
@@ -24,7 +24,7 @@ class GeminiRunner:
         for model in models_to_try:
             for attempt in range(1, 3):
                 try:
-                    print(f"  -> Calling {model} (attempt {attempt})...")
+                    print(f"  -> Calling {model} (attempt {attempt}, input~{len(user_prompt)//4} tok)...")
                     response = self.client.models.generate_content(
                         model=model,
                         contents=user_prompt,
@@ -33,6 +33,12 @@ class GeminiRunner:
                             temperature=temperature,
                         ),
                     )
+                    usage = getattr(response, "usage_metadata", None)
+                    if usage:
+                        p_tok = getattr(usage, "prompt_token_count", 0) or 0
+                        c_tok = getattr(usage, "candidates_token_count", 0) or 0
+                        t_tok = getattr(usage, "total_token_count", p_tok + c_tok) or (p_tok + c_tok)
+                        print(f"  [TOKENS] model={model} | in={p_tok} | out={c_tok} | total={t_tok}")
                     return response.text or ""
                 except errors.APIError as exc:
                     last_err = exc

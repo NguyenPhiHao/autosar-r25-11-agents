@@ -12,14 +12,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-AGENTS_DIR = Path(__file__).resolve().parent.parent
-REPO_ROOT = AGENTS_DIR.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
+AGENTS_DIR = REPO_ROOT / "agents"
+SRC_AGENTS_DIR = AGENTS_DIR / "src-agents"
 DOCS_AUTOSAR_DIR = REPO_ROOT / "docs" / "docs-autosar" / "autosar_r25_11"
 PROMPTS_R25_DIR = AGENTS_DIR / "prompts-autosar-r25-11"
 STATE_DIR = AGENTS_DIR / "state"
 AUTOSAR_DIR = REPO_ROOT / "autosar-r25-11" / "STM32F407VG"
-ORCHESTRATOR = Path(__file__).resolve().parent / "orchestrator.py"
-TREE_BUILDER = Path(__file__).resolve().parent / "tree_builder.py"
+ORCHESTRATOR = SRC_AGENTS_DIR / "orchestrator.py"
+TREE_BUILDER = SRC_AGENTS_DIR / "tree_builder.py"
 
 MCAL_MODULES = [
     {"id": "Port", "desc": "GPIO mux & pin config", "pdf_hint": "PortDriver", "rm_pages": "268-286"},
@@ -395,10 +396,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="header-right">
     <label style="margin:0">Model:</label>
     <select id="modelSelect">
+      <option value="gemini-3.8-flash">gemini-3.8-flash</option>
       <option value="gemini-3.7-flash">gemini-3.7-flash</option>
       <option value="gemini-3.6-flash">gemini-3.6-flash</option>
-      <option value="gemini-3.8-flash">gemini-3.8-flash</option>
       <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+      <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+      <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+      <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
     </select>
     <button onclick="runTool('tree_builder')" title="Chạy tree_builder.py từ 00_system_repo.md">Sync Tree</button>
     <button class="btn-danger" id="stopBtn" onclick="stopJob()" disabled>Dừng</button>

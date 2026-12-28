@@ -1,74 +1,55 @@
-### FILE: STM32F407VG/MCAL/00_MCAL-HLD/Dio/include/Dio_VersionInfo.h
+Dưới đây là toàn bộ mã nguồn HLD (High-Level Driver) cho module **Dio** thuộc kiến trúc MCAL AUTOSAR Classic Release **R25-11** trên vi điều khiển **STM32F407VG**.
+
+---
+
+### FILE: STM32F407VG/MCAL/HLD-MCAL/Dio/inc/Dio_VersionInfo.h
 ```c
-/**
- * @file        Dio_VersionInfo.h
- * @brief       AUTOSAR R25-11 DIO Driver Version Information Header
- * @details     Provides module identification and software/AUTOSAR version macros
- *              for the High-Level Driver (HLD) of the DIO module.
- *
- * @project     AUTOSAR MCAL
- * @target      STM32F407VG
- * @platform    ARM Cortex-M4F
- * @autosar     AUTOSAR Classic Platform Release R25-11
- * @author      HaoNP
- * @company     H-Car Autosar Technology Inc.
- */
+/*==================================================================================================
+*   Project              : AUTOSAR MCAL
+*   Platform             : ARM Cortex-M4
+*   Peripheral           : GPIO (STM32F407VG)
+*   Dependencies         : None
+*
+*   Autosar Version      : R25-11
+*   Autosar Revision     : ARL_RELEASE_REVISION_VERSION 0U
+*   Autosar Conf.Variant :
+*   SW Version           : 1.0.0
+*   Build Version        : 1.0.0
+*
+*   Technical Ref        : AUTOSAR_CP_SWS_DioDriver.pdf (R25-11)
+*   Author               : HaoNP
+*   Company              : H-Car Autosar Technology Inc.
+==================================================================================================*/
 
 #ifndef DIO_VERSIONINFO_H
 #define DIO_VERSIONINFO_H
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"{
 #endif
 
-/* ========================================================================== */
-/*                                INCLUDES                                    */
-/* ========================================================================== */
+/*==================================================================================================
+*                                        INCLUDE FILES
+==================================================================================================*/
 
-/* ========================================================================== */
-/*                                 MACROS                                     */
-/* ========================================================================== */
+/*==================================================================================================
+*                                 SOURCE FILE VERSION INFORMATION
+==================================================================================================*/
+/** @brief Vendor ID according to AUTOSAR database */
+#define DIO_VENDOR_ID                     (15U)
 
-/**
- * @brief AUTOSAR Module Identifier for DIO Driver
- * @implements SWS_Dio_00157
- */
-#define DIO_MODULE_ID                   (120U)
+/** @brief DIO Module ID according to AUTOSAR SWS */
+#define DIO_MODULE_ID                     (120U)
 
-/**
- * @brief Vendor Identifier (H-Car Autosar Technology Inc.)
- */
-#define DIO_VENDOR_ID                   (15U)
+/** @brief AUTOSAR Specification Version Information (R25-11) */
+#define DIO_AR_RELEASE_MAJOR_VERSION      (25U)
+#define DIO_AR_RELEASE_MINOR_VERSION      (11U)
+#define DIO_AR_RELEASE_REVISION_VERSION   (0U)
 
-/**
- * @brief AUTOSAR Specification Release Major Version (R25-11 -> 25)
- */
-#define DIO_AR_RELEASE_MAJOR_VERSION    (25U)
-
-/**
- * @brief AUTOSAR Specification Release Minor Version (R25-11 -> 11)
- */
-#define DIO_AR_RELEASE_MINOR_VERSION    (11U)
-
-/**
- * @brief AUTOSAR Specification Release Revision Version (R25-11 -> 0)
- */
-#define DIO_AR_RELEASE_REVISION_VERSION (0U)
-
-/**
- * @brief Software Driver Major Version
- */
-#define DIO_SW_MAJOR_VERSION            (1U)
-
-/**
- * @brief Software Driver Minor Version
- */
-#define DIO_SW_MINOR_VERSION            (0U)
-
-/**
- * @brief Software Driver Patch Version
- */
-#define DIO_SW_PATCH_VERSION            (0U)
+/** @brief Software Module Version Information */
+#define DIO_SW_MAJOR_VERSION              (1U)
+#define DIO_SW_MINOR_VERSION              (0U)
+#define DIO_SW_PATCH_VERSION              (0U)
 
 #ifdef __cplusplus
 }
@@ -79,76 +60,90 @@ extern "C" {
 
 ---
 
-### FILE: STM32F407VG/MCAL/00_MCAL-HLD/Dio/include/Dio_Types.h
+### FILE: STM32F407VG/MCAL/HLD-MCAL/Dio/inc/Dio_Types.h
 ```c
-/**
- * @file        Dio_Types.h
- * @brief       AUTOSAR R25-11 DIO Driver Type Definitions
- * @details     Defines channel, port, group, and level types for the DIO High-Level Driver.
- *
- * @project     AUTOSAR MCAL
- * @target      STM32F407VG
- * @platform    ARM Cortex-M4F
- * @autosar     AUTOSAR Classic Platform Release R25-11
- * @author      HaoNP
- * @company     H-Car Autosar Technology Inc.
- */
+/*==================================================================================================
+*   Project              : AUTOSAR MCAL
+*   Platform             : ARM Cortex-M4
+*   Peripheral           : GPIO (STM32F407VG)
+*   Dependencies         : Dio_Ipc_Types.h
+*
+*   Autosar Version      : R25-11
+*   Technical Ref        : AUTOSAR_CP_SWS_DioDriver.pdf (R25-11)
+*   Author               : HaoNP
+*   Company              : H-Car Autosar Technology Inc.
+==================================================================================================*/
 
 #ifndef DIO_TYPES_H
 #define DIO_TYPES_H
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"{
 #endif
 
-/* ========================================================================== */
-/*                                INCLUDES                                    */
-/* ========================================================================== */
+/*==================================================================================================
+*                                        INCLUDE FILES
+==================================================================================================*/
+#include "Std_Types.h"
 #include "Dio_Ipc_Types.h"
 
-/* ========================================================================== */
-/*                              DATATYPES                                     */
-/* ========================================================================== */
+/*==================================================================================================
+*                               STRUCTURES AND OTHER TYPEDEFS
+==================================================================================================*/
 
 /**
- * @brief Type for numeric ID of a DIO channel.
- * @implements SWS_Dio_00182
- */
-typedef Dio_Ipc_ChannelType Dio_ChannelType;
+* @brief Type for numeric ID of a DIO channel.
+* @implements SWS_Dio_00182
+*/
+typedef uint16 Dio_ChannelType;
 
 /**
- * @brief Type for numeric ID of a DIO port.
- * @implements SWS_Dio_00183
- */
-typedef Dio_Ipc_PortType Dio_PortType;
+* @brief Type for numeric ID of a DIO port.
+* @implements SWS_Dio_00183
+*/
+typedef uint8 Dio_PortType;
 
 /**
- * @brief Type for physical level of a DIO channel (STD_LOW or STD_HIGH).
- * @implements SWS_Dio_00184
- */
-typedef Dio_Ipc_LevelType Dio_LevelType;
+* @brief Type for physical level of a DIO channel. STD_LOW (0x00) or STD_HIGH (0x01).
+* @implements SWS_Dio_00184
+*/
+typedef uint8 Dio_LevelType;
 
 /**
- * @brief Type for representation of a DIO port level (bitmask of pin levels).
- * @implements SWS_Dio_00185
- */
-typedef Dio_Ipc_PortLevelType Dio_PortLevelType;
+* @brief Type for level of a DIO port (bitmap representing channel states).
+* @implements SWS_Dio_00185
+*/
+typedef uint16 Dio_PortLevelType;
 
 /**
- * @brief Type for configuration of a DIO channel group.
- * @implements SWS_Dio_00186
- */
-typedef Dio_Ipc_ChannelGroupType Dio_ChannelGroupType;
-
-/**
- * @brief Type for DIO post-build configuration structure.
- * @implements SWS_Dio_00187
- */
+* @brief Structure for a DIO channel group configuration.
+* @implements SWS_Dio_00186
+*/
 typedef struct
 {
-    const Dio_ChannelGroupType * ChannelGroups; /**< Pointer to channel groups array */
-    uint8                        NumGroups;     /**< Number of channel groups configured */
-} Dio_ConfigType;
+    /** @brief Mask specifying channel group positioning within port */
+    Dio_PortLevelType mask;
+    /** @brief Bit position offset from LSB */
+    uint8 offset;
+    /** @brief Port identifier of the channel group */
+    Dio_PortType port;
+} Dio_ChannelGroupType;
+
+/**
+* @brief Type for initialization configuration structure owner.
+* @implements SWS_Dio_00187
+*/
+typedef struct
+{
+    /** @brief Dummy field for post-build configuration alignment */
+    uint8 reserved;
+} Dio_ConfigType_Owner;
+
+/**
+* @brief Type for post-build configuration parameter container.
+* @implements SWS_Dio_00187
+*/
+typedef Dio_ConfigType_Owner Dio_ConfigType;
 
 #ifdef __cplusplus
 }
@@ -159,162 +154,195 @@ typedef struct
 
 ---
 
-### FILE: STM32F407VG/MCAL/00_MCAL-HLD/Dio/include/Dio.h
+### FILE: STM32F407VG/MCAL/HLD-MCAL/Dio/inc/Dio.h
 ```c
-/**
- * @file        Dio.h
- * @brief       AUTOSAR R25-11 DIO Driver High-Level Header File
- * @details     Provides Public API declarations, Development Error (DET) Service IDs,
- *              and Error Codes for the DIO module.
- *
- * @project     AUTOSAR MCAL
- * @target      STM32F407VG
- * @platform    ARM Cortex-M4F
- * @autosar     AUTOSAR Classic Platform Release R25-11
- * @author      HaoNP
- * @company     H-Car Autosar Technology Inc.
- */
+/*==================================================================================================
+*   Project              : AUTOSAR MCAL
+*   Platform             : ARM Cortex-M4
+*   Peripheral           : GPIO (STM32F407VG)
+*   Dependencies         : Dio_Ipc.h, Dio_Cfg.h, Dio_Types.h, Dio_VersionInfo.h
+*
+*   Autosar Version      : R25-11
+*   Technical Ref        : AUTOSAR_CP_SWS_DioDriver.pdf (R25-11)
+*   Author               : HaoNP
+*   Company              : H-Car Autosar Technology Inc.
+==================================================================================================*/
 
 #ifndef DIO_H
 #define DIO_H
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"{
 #endif
 
-/* ========================================================================== */
-/*                                INCLUDES                                    */
-/* ========================================================================== */
-#include "Dio_Cfg.h"
+/*==================================================================================================
+*                                        INCLUDE FILES
+==================================================================================================*/
 #include "Dio_Types.h"
-#include "Dio_VersionInfo.h"
+#include "Dio_Cfg.h"
 #include "Dio_Ipc.h"
+#include "Dio_VersionInfo.h"
 
-/* ========================================================================== */
-/*                                 MACROS                                     */
-/* ========================================================================== */
+/*==================================================================================================
+*                                  FILE VERSION CHECK
+==================================================================================================*/
+#if (DIO_VENDOR_ID != DIO_VENDOR_ID_IPC)
+    #error "Dio.h and Dio_Ipc.h have different vendor ids"
+#endif
+
+/*==================================================================================================
+*                                        CONSTANTS
+==================================================================================================*/
+
+/**
+* @brief Development Error Detector (DET) Error Codes
+* @implements SWS_Dio_00175, SWS_Dio_00176, SWS_Dio_00177, SWS_Dio_00178, SWS_Dio_00179
+*/
+#define DIO_E_PARAM_CONFIG               ((uint8)0xF0U)
+#define DIO_E_PARAM_INVALID_CHANNEL_ID    ((uint8)0x0AU)
+#define DIO_E_PARAM_INVALID_PORT_ID       ((uint8)0x14U)
+#define DIO_E_PARAM_INVALID_GROUP_ID      ((uint8)0x1FU)
+#define DIO_E_PARAM_POINTER              ((uint8)0x20U)
+#define DIO_E_PARAM_LEVEL                ((uint8)0x21U)
+
+/**
+* @brief AUTOSAR Service IDs for DIO Driver APIs
+*/
+#define DIO_SID_READCHANNEL              ((uint8)0x00U)
+#define DIO_SID_WRITECHANNEL             ((uint8)0x01U)
+#define DIO_SID_READPORT                 ((uint8)0x02U)
+#define DIO_SID_WRITEPORT                ((uint8)0x03U)
+#define DIO_SID_READCHANNELGROUP         ((uint8)0x04U)
+#define DIO_SID_WRITECHANNELGROUP        ((uint8)0x05U)
+#define DIO_SID_FLIPCHANNEL              ((uint8)0x11U)
+#define DIO_SID_GETVERSIONINFO           ((uint8)0x12U)
+#define DIO_SID_MASKEDWRITEPORT          ((uint8)0x13U)
 
 /** @brief Module Instance ID */
-#define DIO_INSTANCE                       ((uint8)0x00U)
+#define DIO_INSTANCE                     ((uint8)0x00U)
 
-/* API Service IDs (SIDs) according to AUTOSAR SWS DIO */
-/** @brief Service ID for Dio_ReadChannel */
-#define DIO_SID_READCHANNEL                ((uint8)0x00U)
-/** @brief Service ID for Dio_WriteChannel */
-#define DIO_SID_WRITECHANNEL               ((uint8)0x01U)
-/** @brief Service ID for Dio_ReadPort */
-#define DIO_SID_READPORT                   ((uint8)0x02U)
-/** @brief Service ID for Dio_WritePort */
-#define DIO_SID_WRITEPORT                  ((uint8)0x03U)
-/** @brief Service ID for Dio_ReadChannelGroup */
-#define DIO_SID_READCHANNELGROUP           ((uint8)0x04U)
-/** @brief Service ID for Dio_WriteChannelGroup */
-#define DIO_SID_WRITECHANNELGROUP          ((uint8)0x05U)
-/** @brief Service ID for Dio_FlipChannel */
-#define DIO_SID_FLIPCHANNEL                ((uint8)0x11U)
-/** @brief Service ID for Dio_GetVersionInfo */
-#define DIO_SID_GETVERSIONINFO             ((uint8)0x12U)
-/** @brief Service ID for Dio_MaskedWritePort */
-#define DIO_SID_MASKEDWRITEPORT            ((uint8)0x13U)
+/*==================================================================================================
+*                                    FUNCTION PROTOTYPES
+==================================================================================================*/
 
-/* Development Error Detection (DET) Error Codes */
-/** @brief Invalid channel name requested */
-#define DIO_E_PARAM_INVALID_CHANNEL_ID     ((uint8)0x0AU)
-/** @brief Invalid port name requested */
-#define DIO_E_PARAM_INVALID_PORT_ID        ((uint8)0x14U)
-/** @brief Invalid channel group requested */
-#define DIO_E_PARAM_INVALID_GROUP_ID       ((uint8)0x1FU)
-/** @brief API service called with NULL pointer */
-#define DIO_E_PARAM_POINTER                ((uint8)0x20U)
-/** @brief API service called with invalid level */
-#define DIO_E_PARAM_LEVEL                  ((uint8)0x21U)
-/** @brief API service called with invalid configuration */
-#define DIO_E_PARAM_CONFIG                 ((uint8)0xF0U)
-
-/* ========================================================================== */
-/*                            FUNCTION PROTOTYPES                             */
-/* ========================================================================== */
+#define DIO_START_SEC_CODE
+#include "MemMap.h"
 
 /**
- * @brief       Returns the value of the specified DIO channel.
- * @details     Reads the physical input/output level of a single pin.
- * @param[in]   ChannelId  ID of DIO channel.
- * @return      Dio_LevelType  STD_HIGH or STD_LOW.
- * @implements  SWS_Dio_00133, SWS_Dio_00027, SWS_Dio_00089
- */
-Dio_LevelType Dio_ReadChannel(Dio_ChannelType ChannelId);
+* @brief        Returns the value of the specified DIO channel.
+* @details      Reads the physical level of the specified DIO channel.
+* @param[in]    ChannelId  ID of DIO channel.
+* @return       Dio_LevelType  STD_HIGH or STD_LOW.
+* @implements   SWS_Dio_00133, SWS_Dio_00027, SWS_Dio_00051
+*/
+Dio_LevelType Dio_ReadChannel
+(
+    Dio_ChannelType ChannelId
+);
 
 /**
- * @brief       Sets the level of a DIO channel.
- * @details     Sets the output level of a single pin to STD_HIGH or STD_LOW.
- * @param[in]   ChannelId  ID of DIO channel.
- * @param[in]   Level      Value to be written (STD_HIGH or STD_LOW).
- * @implements  SWS_Dio_00134, SWS_Dio_00028, SWS_Dio_00089
- */
-void Dio_WriteChannel(Dio_ChannelType ChannelId, Dio_LevelType Level);
+* @brief        Sets the level of a DIO channel.
+* @details      Sets the output level of the specified DIO channel to HIGH or LOW.
+* @param[in]    ChannelId  ID of DIO channel.
+* @param[in]    Level      Value to be written (STD_HIGH or STD_LOW).
+* @implements   SWS_Dio_00134, SWS_Dio_00028, SWS_Dio_00051
+*/
+void Dio_WriteChannel
+(
+    Dio_ChannelType ChannelId,
+    Dio_LevelType Level
+);
 
 /**
- * @brief       Returns the level of all channels of configured port.
- * @details     Reads all pins of a single GPIO port simultaneously.
- * @param[in]   PortId  ID of DIO Port.
- * @return      Dio_PortLevelType  Level of all channels of the specified port.
- * @implements  SWS_Dio_00135, SWS_Dio_00031, SWS_Dio_00089
- */
-Dio_PortLevelType Dio_ReadPort(Dio_PortType PortId);
+* @brief        Returns the level of the specified DIO port.
+* @details      Reads the level of all channels configured in the specified DIO port.
+* @param[in]    PortId     ID of DIO Port.
+* @return       Dio_PortLevelType  Level of all channels on the port.
+* @implements   SWS_Dio_00135, SWS_Dio_00031
+*/
+Dio_PortLevelType Dio_ReadPort
+(
+    Dio_PortType PortId
+);
 
 /**
- * @brief       Sets the level of a configured port.
- * @details     Writes all pins of a single GPIO port simultaneously.
- * @param[in]   PortId  ID of DIO Port.
- * @param[in]   Level   Value to be written to all pins of the port.
- * @implements  SWS_Dio_00136, SWS_Dio_00034, SWS_Dio_00089
- */
-void Dio_WritePort(Dio_PortType PortId, Dio_PortLevelType Level);
+* @brief        Sets the level of a DIO port.
+* @details      Sets the levels of all channels on the specified port.
+* @param[in]    PortId     ID of DIO Port.
+* @param[in]    Level      Value to be written to the port.
+* @implements   SWS_Dio_00136, SWS_Dio_00034
+*/
+void Dio_WritePort
+(
+    Dio_PortType PortId,
+    Dio_PortLevelType Level
+);
 
 /**
- * @brief       Reads a subset of the adjoining pins of a port (channel group).
- * @details     Reads group pins using mask and shift configured in the group structure.
- * @param[in]   ChannelGroupIdPtr  Pointer to channel group configuration.
- * @return      Dio_PortLevelType  Level of the subset of pins, right-aligned.
- * @implements  SWS_Dio_00137, SWS_Dio_00037, SWS_Dio_00089
- */
-Dio_PortLevelType Dio_ReadChannelGroup(const Dio_ChannelGroupType * ChannelGroupIdPtr);
+* @brief        Reads a subset of the adjoining bits of a port (Channel Group).
+* @details      Reads a contiguous channel group from a port using mask and offset.
+* @param[in]    ChannelGroupIdPtr  Pointer to channel group structure configuration.
+* @return       Dio_PortLevelType  Level of the channel group.
+* @implements   SWS_Dio_00137, SWS_Dio_00037
+*/
+Dio_PortLevelType Dio_ReadChannelGroup
+(
+    const Dio_ChannelGroupType * ChannelGroupIdPtr
+);
 
 /**
- * @brief       Sets a subset of the adjoining pins of a port (channel group).
- * @details     Writes group pins using mask and shift without altering unmasked pins.
- * @param[in]   ChannelGroupIdPtr  Pointer to channel group configuration.
- * @param[in]   Level              Value to be written to the channel group.
- * @implements  SWS_Dio_00138, SWS_Dio_00040, SWS_Dio_00089
- */
-void Dio_WriteChannelGroup(const Dio_ChannelGroupType * ChannelGroupIdPtr, Dio_PortLevelType Level);
+* @brief        Sets a subset of the adjoining bits of a port (Channel Group).
+* @details      Writes a contiguous channel group to a port without modifying remaining bits.
+* @param[in]    ChannelGroupIdPtr  Pointer to channel group structure configuration.
+* @param[in]    Level              Value to be written to the channel group.
+* @implements   SWS_Dio_00138, SWS_Dio_00040
+*/
+void Dio_WriteChannelGroup
+(
+    const Dio_ChannelGroupType * ChannelGroupIdPtr,
+    Dio_PortLevelType Level
+);
 
 /**
- * @brief       Service to get the version information of this module.
- * @details     Returns vendor ID, module ID, and software/AUTOSAR version numbers.
- * @param[out]  versioninfo  Pointer to location where version info is stored.
- * @implements  SWS_Dio_00139, SWS_Dio_00114
- */
-void Dio_GetVersionInfo(Std_VersionInfoType * versioninfo);
+* @brief        Returns the version information of this module.
+* @details      Returns version information such as vendor ID, module ID, SW version.
+* @param[out]   versioninfo  Pointer to location where version info will be stored.
+* @implements   SWS_Dio_00139, SWS_Dio_00114
+*/
+void Dio_GetVersionInfo
+(
+    Std_VersionInfoType * versioninfo
+);
 
 /**
- * @brief       Service to flip (invert) the level of a channel and return the new level.
- * @details     Inverts channel state from STD_HIGH to STD_LOW or vice versa.
- * @param[in]   ChannelId  ID of DIO channel.
- * @return      Dio_LevelType  New level of channel after flip.
- * @implements  SWS_Dio_00190, SWS_Dio_00191
- */
-Dio_LevelType Dio_FlipChannel(Dio_ChannelType ChannelId);
+* @brief        Flips the level of a channel and returns the new level.
+* @details      Inverts the output level of a DIO channel.
+* @param[in]    ChannelId  ID of DIO channel.
+* @return       Dio_LevelType  STD_HIGH or STD_LOW (new level).
+* @implements   SWS_Dio_00190, SWS_Dio_00191
+*/
+Dio_LevelType Dio_FlipChannel
+(
+    Dio_ChannelType ChannelId
+);
 
 /**
- * @brief       Service to set the level of a port using a mask.
- * @details     Only bits corresponding to set mask bits are updated on the port.
- * @param[in]   PortId  ID of DIO Port.
- * @param[in]   Level   Value to be written to masked pins.
- * @param[in]   Mask    Mask defining which pins shall be modified.
- * @implements  SWS_Dio_00192, SWS_Dio_00193
- */
-void Dio_MaskedWritePort(Dio_PortType PortId, Dio_PortLevelType Level, Dio_PortLevelType Mask);
+* @brief        Sets the level of a port using a mask.
+* @details      Sets levels of port channels masked by the Mask parameter.
+* @param[in]    PortId     ID of DIO Port.
+* @param[in]    Level      Value to be written to masked pins.
+* @param[in]    Mask       Channels mask to select channels for updating.
+* @implements   SWS_Dio_00192, SWS_Dio_00193
+*/
+void Dio_MaskedWritePort
+(
+    Dio_PortType PortId,
+    Dio_PortLevelType Level,
+    Dio_PortLevelType Mask
+);
+
+#define DIO_STOP_SEC_CODE
+#include "MemMap.h"
 
 #ifdef __cplusplus
 }
@@ -325,57 +353,64 @@ void Dio_MaskedWritePort(Dio_PortType PortId, Dio_PortLevelType Level, Dio_PortL
 
 ---
 
-### FILE: STM32F407VG/MCAL/00_MCAL-HLD/Dio/src/Dio.c
+### FILE: STM32F407VG/MCAL/HLD-MCAL/Dio/src/Dio.c
 ```c
-/**
- * @file        Dio.c
- * @brief       AUTOSAR R25-11 DIO Driver High-Level Source File
- * @details     Implements DET validation checks, AUTOSAR SWS constraints,
- *              and delegates hardware operation to the IPC MCAL layer.
- *
- * @project     AUTOSAR MCAL
- * @target      STM32F407VG
- * @platform    ARM Cortex-M4F
- * @autosar     AUTOSAR Classic Platform Release R25-11
- * @author      HaoNP
- * @company     H-Car Autosar Technology Inc.
- */
+/*==================================================================================================
+*   Project              : AUTOSAR MCAL
+*   Platform             : ARM Cortex-M4
+*   Peripheral           : GPIO (STM32F407VG)
+*   Dependencies         : Dio.h, Det.h
+*
+*   Autosar Version      : R25-11
+*   Technical Ref        : AUTOSAR_CP_SWS_DioDriver.pdf (R25-11)
+*   Author               : HaoNP
+*   Company              : H-Car Autosar Technology Inc.
+==================================================================================================*/
 
-/* ========================================================================== */
-/*                                INCLUDES                                    */
-/* ========================================================================== */
+/*==================================================================================================
+*                                        INCLUDE FILES
+==================================================================================================*/
 #include "Dio.h"
+#include "Dio_VersionInfo.h"
 
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
 #include "Det.h"
 #endif
 
-/* ========================================================================== */
-/*                           VERSION CHECKING                                 */
-/* ========================================================================== */
-#if (DIO_AR_RELEASE_MAJOR_VERSION != 25U)
-    #error "Dio.c : AUTOSAR Major Version mismatch (Expected 25)"
-#endif
-#if (DIO_AR_RELEASE_MINOR_VERSION != 11U)
-    #error "Dio.c : AUTOSAR Minor Version mismatch (Expected 11)"
-#endif
-#if (DIO_AR_RELEASE_REVISION_VERSION != 0U)
-    #error "Dio.c : AUTOSAR Revision Version mismatch (Expected 0)"
+/*==================================================================================================
+*                                 SOURCE FILE VERSION CHECK
+==================================================================================================*/
+#define DIO_VENDOR_ID_C                      (15U)
+#define DIO_MODULE_ID_C                      (120U)
+#define DIO_AR_RELEASE_MAJOR_VERSION_C       (25U)
+#define DIO_AR_RELEASE_MINOR_VERSION_C       (11U)
+#define DIO_AR_RELEASE_REVISION_VERSION_C    (0U)
+#define DIO_SW_MAJOR_VERSION_C               (1U)
+#define DIO_SW_MINOR_VERSION_C               (0U)
+#define DIO_SW_PATCH_VERSION_C               (0U)
+
+#if (DIO_VENDOR_ID_C != DIO_VENDOR_ID)
+    #error "Dio.c and Dio_VersionInfo.h have different vendor ids"
 #endif
 
-/* ========================================================================== */
-/*                            LOCAL FUNCTIONS                                 */
-/* ========================================================================== */
+#if ((DIO_AR_RELEASE_MAJOR_VERSION_C != DIO_AR_RELEASE_MAJOR_VERSION) || \
+     (DIO_AR_RELEASE_MINOR_VERSION_C != DIO_AR_RELEASE_MINOR_VERSION) || \
+     (DIO_AR_RELEASE_REVISION_VERSION_C != DIO_AR_RELEASE_REVISION_VERSION))
+    #error "AutoSar Version Numbers of Dio.c and Dio_VersionInfo.h are different"
+#endif
 
+/*==================================================================================================
+*                                     LOCAL FUNCTIONS
+==================================================================================================*/
 #define DIO_START_SEC_CODE
 #include "MemMap.h"
 
 /**
- * @brief       Helper function to validate Port ID parameter.
- * @param[in]   para_PortID  Port identifier to check.
- * @return      Std_ReturnType  E_OK if valid, E_NOT_OK if invalid.
- */
-Std_ReturnType Dio_PortCheck(Dio_PortType para_PortID)
+* @brief        Helper function to validate port ID.
+* @param[in]    para_PortID  Port ID to check.
+* @return       Std_ReturnType E_OK if valid, E_NOT_OK otherwise.
+*/
+static Std_ReturnType Dio_PortCheck(Dio_PortType para_PortID)
 {
     Std_ReturnType retVal = E_NOT_OK;
 
@@ -387,201 +422,184 @@ Std_ReturnType Dio_PortCheck(Dio_PortType para_PortID)
     return retVal;
 }
 
-/* ========================================================================== */
-/*                            GLOBAL FUNCTIONS                                */
-/* ========================================================================== */
+/*==================================================================================================
+*                                    GLOBAL FUNCTIONS
+==================================================================================================*/
 
-/**
- * @brief       Returns the value of the specified DIO channel.
- * @implements  SWS_Dio_00133, SWS_Dio_00027, SWS_Dio_00089, SWS_Dio_00118
- */
+/* @implements SWS_Dio_00133, SWS_Dio_00027, SWS_Dio_00051 */
 Dio_LevelType Dio_ReadChannel(Dio_ChannelType ChannelId)
 {
-    Dio_LevelType channelLevel = STD_LOW;
+    Dio_LevelType retLevel = (Dio_LevelType)STD_LOW;
 
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (ChannelId >= DIO_NUM_CHANNELS)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_READCHANNEL, DIO_E_PARAM_INVALID_CHANNEL_ID);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_READCHANNEL, (uint8)DIO_E_PARAM_INVALID_CHANNEL_ID);
     }
     else
 #endif
     {
-        channelLevel = Dio_Ipc_ReadChannel(ChannelId);
+        retLevel = Dio_Ipc_ReadChannel((Dio_Ipc_ChannelType)ChannelId);
     }
 
-    return channelLevel;
+    return retLevel;
 }
 
-/**
- * @brief       Sets the level of a DIO channel.
- * @implements  SWS_Dio_00134, SWS_Dio_00028, SWS_Dio_00089, SWS_Dio_00119
- */
+/* @implements SWS_Dio_00134, SWS_Dio_00028, SWS_Dio_00051 */
 void Dio_WriteChannel(Dio_ChannelType ChannelId, Dio_LevelType Level)
 {
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (ChannelId >= DIO_NUM_CHANNELS)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_WRITECHANNEL, DIO_E_PARAM_INVALID_CHANNEL_ID);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_WRITECHANNEL, (uint8)DIO_E_PARAM_INVALID_CHANNEL_ID);
     }
-    else if ((Level != STD_LOW) && (Level != STD_HIGH))
+    else if ((Level != (Dio_LevelType)STD_LOW) && (Level != (Dio_LevelType)STD_HIGH))
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_WRITECHANNEL, DIO_E_PARAM_LEVEL);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_WRITECHANNEL, (uint8)DIO_E_PARAM_LEVEL);
     }
     else
 #endif
     {
-        Dio_Ipc_WriteChannel(ChannelId, Level);
+        Dio_Ipc_WriteChannel((Dio_Ipc_ChannelType)ChannelId, (Dio_Ipc_LevelType)Level);
     }
 }
 
-/**
- * @brief       Returns the level of all channels of configured port.
- * @implements  SWS_Dio_00135, SWS_Dio_00031, SWS_Dio_00089, SWS_Dio_00118
- */
+/* @implements SWS_Dio_00135, SWS_Dio_00031 */
 Dio_PortLevelType Dio_ReadPort(Dio_PortType PortId)
 {
-    Dio_PortLevelType portLevel = (Dio_PortLevelType)0U;
+    Dio_PortLevelType retPortLevel = (Dio_PortLevelType)0U;
 
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (Dio_PortCheck(PortId) != E_OK)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_READPORT, DIO_E_PARAM_INVALID_PORT_ID);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_READPORT, (uint8)DIO_E_PARAM_INVALID_PORT_ID);
     }
     else
 #endif
     {
-        portLevel = Dio_Ipc_ReadPort(PortId);
+        retPortLevel = Dio_Ipc_ReadPort((Dio_Ipc_PortType)PortId);
     }
 
-    return portLevel;
+    return retPortLevel;
 }
 
-/**
- * @brief       Sets the level of a configured port.
- * @implements  SWS_Dio_00136, SWS_Dio_00034, SWS_Dio_00089, SWS_Dio_00119
- */
+/* @implements SWS_Dio_00136, SWS_Dio_00034 */
 void Dio_WritePort(Dio_PortType PortId, Dio_PortLevelType Level)
 {
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (Dio_PortCheck(PortId) != E_OK)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_WRITEPORT, DIO_E_PARAM_INVALID_PORT_ID);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_WRITEPORT, (uint8)DIO_E_PARAM_INVALID_PORT_ID);
     }
     else
 #endif
     {
-        Dio_Ipc_WritePort(PortId, Level);
+        Dio_Ipc_WritePort((Dio_Ipc_PortType)PortId, (Dio_Ipc_PortLevelType)Level);
     }
 }
 
-/**
- * @brief       Reads a subset of the adjoining pins of a port (channel group).
- * @implements  SWS_Dio_00137, SWS_Dio_00037, SWS_Dio_00089, SWS_Dio_00118
- */
+/* @implements SWS_Dio_00137, SWS_Dio_00037 */
 Dio_PortLevelType Dio_ReadChannelGroup(const Dio_ChannelGroupType * ChannelGroupIdPtr)
 {
-    Dio_PortLevelType groupLevel = (Dio_PortLevelType)0U;
+    Dio_PortLevelType retGroupLevel = (Dio_PortLevelType)0U;
 
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (ChannelGroupIdPtr == NULL_PTR)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_READCHANNELGROUP, DIO_E_PARAM_POINTER);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_READCHANNELGROUP, (uint8)DIO_E_PARAM_POINTER);
     }
     else if (Dio_PortCheck(ChannelGroupIdPtr->port) != E_OK)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_READCHANNELGROUP, DIO_E_PARAM_INVALID_GROUP_ID);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_READCHANNELGROUP, (uint8)DIO_E_PARAM_INVALID_GROUP_ID);
     }
     else
 #endif
     {
-        groupLevel = Dio_Ipc_ReadChannelGroup(ChannelGroupIdPtr);
+        Dio_Ipc_ChannelGroupType ipcGroup;
+        ipcGroup.mask   = ChannelGroupIdPtr->mask;
+        ipcGroup.offset = ChannelGroupIdPtr->offset;
+        ipcGroup.port   = ChannelGroupIdPtr->port;
+
+        retGroupLevel = Dio_Ipc_ReadChannelGroup(&ipcGroup);
     }
 
-    return groupLevel;
+    return retGroupLevel;
 }
 
-/**
- * @brief       Sets a subset of the adjoining pins of a port (channel group).
- * @implements  SWS_Dio_00138, SWS_Dio_00040, SWS_Dio_00089, SWS_Dio_00119
- */
+/* @implements SWS_Dio_00138, SWS_Dio_00040 */
 void Dio_WriteChannelGroup(const Dio_ChannelGroupType * ChannelGroupIdPtr, Dio_PortLevelType Level)
 {
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (ChannelGroupIdPtr == NULL_PTR)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_WRITECHANNELGROUP, DIO_E_PARAM_POINTER);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_WRITECHANNELGROUP, (uint8)DIO_E_PARAM_POINTER);
     }
     else if (Dio_PortCheck(ChannelGroupIdPtr->port) != E_OK)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_WRITECHANNELGROUP, DIO_E_PARAM_INVALID_GROUP_ID);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_WRITECHANNELGROUP, (uint8)DIO_E_PARAM_INVALID_GROUP_ID);
     }
     else
 #endif
     {
-        Dio_Ipc_WriteChannelGroup(ChannelGroupIdPtr, Level);
+        Dio_Ipc_ChannelGroupType ipcGroup;
+        ipcGroup.mask   = ChannelGroupIdPtr->mask;
+        ipcGroup.offset = ChannelGroupIdPtr->offset;
+        ipcGroup.port   = ChannelGroupIdPtr->port;
+
+        Dio_Ipc_WriteChannelGroup(&ipcGroup, (Dio_Ipc_PortLevelType)Level);
     }
 }
 
-/**
- * @brief       Service to get the version information of this module.
- * @implements  SWS_Dio_00139, SWS_Dio_00114
- */
+/* @implements SWS_Dio_00139, SWS_Dio_00114 */
 void Dio_GetVersionInfo(Std_VersionInfoType * versioninfo)
 {
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (versioninfo == NULL_PTR)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_GETVERSIONINFO, DIO_E_PARAM_POINTER);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_GETVERSIONINFO, (uint8)DIO_E_PARAM_POINTER);
     }
     else
 #endif
     {
-        versioninfo->vendorID         = DIO_VENDOR_ID;
-        versioninfo->moduleID         = DIO_MODULE_ID;
-        versioninfo->sw_major_version = DIO_SW_MAJOR_VERSION;
-        versioninfo->sw_minor_version = DIO_SW_MINOR_VERSION;
-        versioninfo->sw_patch_version = DIO_SW_PATCH_VERSION;
+        versioninfo->vendorID         = (uint16)DIO_VENDOR_ID;
+        versioninfo->moduleID         = (uint16)DIO_MODULE_ID;
+        versioninfo->sw_major_version = (uint8)DIO_SW_MAJOR_VERSION;
+        versioninfo->sw_minor_version = (uint8)DIO_SW_MINOR_VERSION;
+        versioninfo->sw_patch_version = (uint8)DIO_SW_PATCH_VERSION;
     }
 }
 
-/**
- * @brief       Service to flip (invert) the level of a channel and return the new level.
- * @implements  SWS_Dio_00190, SWS_Dio_00191
- */
+/* @implements SWS_Dio_00190, SWS_Dio_00191 */
 Dio_LevelType Dio_FlipChannel(Dio_ChannelType ChannelId)
 {
-    Dio_LevelType channelLevel = STD_LOW;
+    Dio_LevelType retLevel = (Dio_LevelType)STD_LOW;
 
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (ChannelId >= DIO_NUM_CHANNELS)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_FLIPCHANNEL, DIO_E_PARAM_INVALID_CHANNEL_ID);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_FLIPCHANNEL, (uint8)DIO_E_PARAM_INVALID_CHANNEL_ID);
     }
     else
 #endif
     {
-        channelLevel = Dio_Ipc_FlipChannel(ChannelId);
+        retLevel = Dio_Ipc_FlipChannel((Dio_Ipc_ChannelType)ChannelId);
     }
 
-    return channelLevel;
+    return retLevel;
 }
 
-/**
- * @brief       Service to set the level of a port using a mask.
- * @implements  SWS_Dio_00192, SWS_Dio_00193
- */
+/* @implements SWS_Dio_00192, SWS_Dio_00193 */
 void Dio_MaskedWritePort(Dio_PortType PortId, Dio_PortLevelType Level, Dio_PortLevelType Mask)
 {
 #if (DIO_DEV_ERROR_DETECT == STD_ON)
     if (Dio_PortCheck(PortId) != E_OK)
     {
-        (void)Det_ReportError(DIO_MODULE_ID, DIO_INSTANCE, DIO_SID_MASKEDWRITEPORT, DIO_E_PARAM_INVALID_PORT_ID);
+        (void)Det_ReportError((uint16)DIO_MODULE_ID, (uint8)DIO_INSTANCE, (uint8)DIO_SID_MASKEDWRITEPORT, (uint8)DIO_E_PARAM_INVALID_PORT_ID);
     }
     else
 #endif
     {
-        Dio_Ipc_MaskedWritePort(PortId, Level, Mask);
+        Dio_Ipc_MaskedWritePort((Dio_Ipc_PortType)PortId, (Dio_Ipc_PortLevelType)Level, (Dio_Ipc_PortLevelType)Mask);
     }
 }
 
@@ -592,10 +610,11 @@ void Dio_MaskedWritePort(Dio_PortType PortId, Dio_PortLevelType Level, Dio_PortL
 ---
 
 ### CMAKE_UPDATE
-Các file và thư mục HLD cần được đăng ký vào hệ thống CMake build system:
 
-- **Include Directories:**
-  - `STM32F407VG/MCAL/00_MCAL-HLD/Dio/include/`
+Các file/thư mục cần cập nhật vào `CMakeLists.txt`:
 
-- **Source Files:**
-  - `STM32F407VG/MCAL/00_MCAL-HLD/Dio/src/Dio.c`
+1. **Include Directories:**
+   - `STM32F407VG/MCAL/HLD-MCAL/Dio/inc`
+
+2. **Source Files:**
+   - `STM32F407VG/MCAL/HLD-MCAL/Dio/src/Dio.c`

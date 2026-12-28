@@ -1,7 +1,7 @@
 # Prompt sinh file: `Port_Gpio_Ip_Types.h` (IP-MCAL — Module `Port` — AUTOSAR R25-11)
 
 ## Target Output Path
-`STM32F407VG/MCAL/02_MCAL_IP/Port/include/Port_Gpio_Ip_Types.h`
+`STM32F407VG/MCAL/IP_MCAL/Port/inc/Port_Gpio_Ip_Types.h`
 
 ## 1. Quy chuẩn chung
 - Giữ nguyên khung Header Banner chuẩn dự án (`Project Name: AUTOSAR MCAL`, `Microcontrollers: STM32F407VG`, `Technical Ref: AUTOSAR_CP_SWS_PortDriver.pdf (R25-11)`, `Author: HaoNP`, `Company: H-Car Autosar Technology Inc.`).

@@ -1,7 +1,7 @@
 # Prompt sinh file: `Dio.h` (HLD-MCAL — Module `Dio` — AUTOSAR R25-11)
 
 ## Target Output Path
-`STM32F407VG/MCAL/00_MCAL-HLD/Dio/include/Dio.h`
+`STM32F407VG/MCAL/HLD-MCAL/Dio/inc/Dio.h`
 
 ## 1. Quy chuẩn chung
 - Giữ nguyên khung Header Banner chuẩn dự án (`Project Name: AUTOSAR MCAL`, `Microcontrollers: STM32F407VG`, `Technical Ref: AUTOSAR_CP_SWS_DioDriver.pdf (R25-11)`, `Author: HaoNP`, `Company: H-Car Autosar Technology Inc.`).

@@ -73,26 +73,26 @@ def build_planned_files(mod_id: str) -> list[dict[str, object]]:
     ml = mod_id.lower()
 
     default_plan = [
-        # HLD-MCAL (00_MCAL-HLD)
-        ("HLD", "inc", f"{m}.h", f"MCAL/00_MCAL-HLD/{m}/include/{m}.h"),
-        ("HLD", "inc", f"{m}_Types.h", f"MCAL/00_MCAL-HLD/{m}/include/{m}_Types.h"),
-        ("HLD", "inc", f"{m}_VersionInfo.h", f"MCAL/00_MCAL-HLD/{m}/include/{m}_VersionInfo.h"),
-        ("HLD", "src", f"{m}.c", f"MCAL/00_MCAL-HLD/{m}/src/{m}.c"),
-        # IPC-MCAL (01_MCAL_IPC)
-        ("IPC", "inc", f"{m}_Ipc.h", f"MCAL/01_MCAL_IPC/{m}/include/{m}_Ipc.h"),
-        ("IPC", "inc", f"{m}_Ipc_Types.h", f"MCAL/01_MCAL_IPC/{m}/include/{m}_Ipc_Types.h"),
-        ("IPC", "src", f"{m}_Ipc.c", f"MCAL/01_MCAL_IPC/{m}/src/{m}_Ipc.c"),
-        # IP-MCAL (02_MCAL_IP)
-        ("IP", "inc", f"{m}_Gpio_Ip.h", f"MCAL/02_MCAL_IP/{m}/include/{m}_Gpio_Ip.h"),
-        ("IP", "inc", f"{m}_Gpio_Ip_Types.h", f"MCAL/02_MCAL_IP/{m}/include/{m}_Gpio_Ip_Types.h"),
-        ("IP", "inc", f"{m}_Gpio_Ip_VersionInfo.h", f"MCAL/02_MCAL_IP/{m}/include/{m}_Gpio_Ip_VersionInfo.h"),
-        ("IP", "inc", f"{m}_Gpio_Ip_Devassert.h", f"MCAL/02_MCAL_IP/{m}/include/{m}_Gpio_Ip_Devassert.h"),
-        ("IP", "src", f"{m}_Gpio_Ip.c", f"MCAL/02_MCAL_IP/{m}/src/{m}_Gpio_Ip.c"),
+        # HLD-MCAL
+        ("HLD", "inc", f"{m}.h", f"MCAL/HLD-MCAL/{m}/inc/{m}.h"),
+        ("HLD", "inc", f"{m}_Types.h", f"MCAL/HLD-MCAL/{m}/inc/{m}_Types.h"),
+        ("HLD", "inc", f"{m}_VersionInfo.h", f"MCAL/HLD-MCAL/{m}/inc/{m}_VersionInfo.h"),
+        ("HLD", "src", f"{m}.c", f"MCAL/HLD-MCAL/{m}/src/{m}.c"),
+        # IPC-MCAL
+        ("IPC", "inc", f"{m}_Ipc.h", f"MCAL/IPC_MCAL/{m}/inc/{m}_Ipc.h"),
+        ("IPC", "inc", f"{m}_Ipc_Types.h", f"MCAL/IPC_MCAL/{m}/inc/{m}_Ipc_Types.h"),
+        ("IPC", "src", f"{m}_Ipc.c", f"MCAL/IPC_MCAL/{m}/src/{m}_Ipc.c"),
+        # IP-MCAL
+        ("IP", "inc", f"{m}_Gpio_Ip.h", f"MCAL/IP_MCAL/{m}/inc/{m}_Gpio_Ip.h"),
+        ("IP", "inc", f"{m}_Gpio_Ip_Types.h", f"MCAL/IP_MCAL/{m}/inc/{m}_Gpio_Ip_Types.h"),
+        ("IP", "inc", f"{m}_Gpio_Ip_VersionInfo.h", f"MCAL/IP_MCAL/{m}/inc/{m}_Gpio_Ip_VersionInfo.h"),
+        ("IP", "inc", f"{m}_Gpio_Ip_Devassert.h", f"MCAL/IP_MCAL/{m}/inc/{m}_Gpio_Ip_Devassert.h"),
+        ("IP", "src", f"{m}_Gpio_Ip.c", f"MCAL/IP_MCAL/{m}/src/{m}_Gpio_Ip.c"),
         # Config
-        ("Config", "inc", f"{m}_Cfg.h", f"Config/{m}/Outputs/include/{m}_Cfg.h"),
-        ("Config", "src", f"{m}_Cfg.c", f"Config/{m}/Outputs/src/{m}_Cfg.c"),
-        ("Config", "src", f"{m}_Lcfg.c", f"Config/{m}/Outputs/src/{m}_Lcfg.c"),
-        ("Config", "src", f"{m}_PBcfg.c", f"Config/{m}/Outputs/src/{m}_PBcfg.c"),
+        ("Config", "inc", f"{m}_Cfg.h", f"Config/{m}/inc/{m}_Cfg.h"),
+        ("Config", "src", f"{m}_Cfg.c", f"Config/{m}/src/{m}_Cfg.c"),
+        ("Config", "src", f"{m}_Lcfg.c", f"Config/{m}/src/{m}_Lcfg.c"),
+        ("Config", "src", f"{m}_PBcfg.c", f"Config/{m}/src/{m}_PBcfg.c"),
     ]
 
     seen_keys: set[tuple[str, str]] = set()

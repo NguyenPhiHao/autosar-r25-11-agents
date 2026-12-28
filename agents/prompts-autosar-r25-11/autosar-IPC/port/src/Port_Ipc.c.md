@@ -1,7 +1,7 @@
 # Prompt sinh file: `Port_Ipc.c` (IPC-MCAL — Module `Port` — AUTOSAR R25-11)
 
 ## Target Output Path
-`STM32F407VG/MCAL/01_MCAL_IPC/Port/src/Port_Ipc.c`
+`STM32F407VG/MCAL/IPC_MCAL/Port/src/Port_Ipc.c`
 
 ## 1. Quy chuẩn chung
 - Giữ nguyên khung Header Banner chuẩn dự án (`Project Name: AUTOSAR MCAL`, `Microcontrollers: STM32F407VG`, `Technical Ref: AUTOSAR_CP_SWS_PortDriver.pdf (R25-11)`, `Author: HaoNP`, `Company: H-Car Autosar Technology Inc.`).

@@ -1,7 +1,7 @@
 # Prompt sinh file: `Port_Types.h` (HLD-MCAL — Module `Port` — AUTOSAR R25-11)
 
 ## Target Output Path
-`STM32F407VG/MCAL/00_MCAL-HLD/Port/include/Port_Types.h`
+`STM32F407VG/MCAL/HLD-MCAL/Port/inc/Port_Types.h`
 
 ## 1. Quy chuẩn chung
 - Giữ nguyên khung Header Banner chuẩn dự án (`Project Name: AUTOSAR MCAL`, `Microcontrollers: STM32F407VG`, `Technical Ref: AUTOSAR_CP_SWS_PortDriver.pdf (R25-11)`, `Author: HaoNP`, `Company: H-Car Autosar Technology Inc.`).

@@ -1,7 +1,7 @@
 # Prompt sinh file: `Dio_Ipc.c` (IPC-MCAL — Module `Dio` — AUTOSAR R25-11)
 
 ## Target Output Path
-`STM32F407VG/MCAL/01_MCAL_IPC/Dio/src/Dio_Ipc.c`
+`STM32F407VG/MCAL/IPC_MCAL/Dio/src/Dio_Ipc.c`
 
 ## 1. Quy chuẩn chung
 - Giữ nguyên khung Header Banner chuẩn dự án (`Project Name: AUTOSAR MCAL`, `Microcontrollers: STM32F407VG`, `Technical Ref: AUTOSAR_CP_SWS_DioDriver.pdf (R25-11)`, `Author: HaoNP`, `Company: H-Car Autosar Technology Inc.`).

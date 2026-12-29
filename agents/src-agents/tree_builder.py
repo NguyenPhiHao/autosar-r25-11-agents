@@ -4,18 +4,21 @@ import re
 from pathlib import Path
 
 # Reads ASCII tree from agents/prompts-sys/00_system_repo.md
-# and creates every missing directory inside REPO_ROOT without touching existing files.
+# and creates every missing real directory inside REPO_ROOT without touching existing files.
+# Automatically skips placeholder entries such as <module>, <Module>, {inc,src}, or gitignored cache dirs.
 
 AGENTS_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = AGENTS_DIR.parent
 DEFAULT_TREE_FILE = AGENTS_DIR / "prompts-sys" / "00_system_repo.md"
 
 SKIP_NAMES = {".git", ".venv", ".gitignore", ".env", ".env.example", "requirements.txt"}
+SKIP_REL_PATHS = {Path("docs/database")}
+INVALID_CHARS_RE = re.compile(r'[<>{}*?"|:]')
 ENTRY_RE = re.compile(r"^([│|\s]*)[├└]──\s*([^\s#]+)")
 
 
 def parse_tree_directories(tree_text: str) -> list[Path]:
-    """Parse directory entries (ending with '/' or '\\') from an ASCII tree."""
+    """Parse real directory entries (ending with '/' or '\\') from an ASCII tree."""
     dirs: list[Path] = []
     stack: dict[int, str] = {}
 
@@ -30,17 +33,30 @@ def parse_tree_directories(tree_text: str) -> list[Path]:
         clean_name = name.rstrip("/\\")
         is_dir = name.endswith("/") or name.endswith("\\")
 
+        # Clear deeper levels first so stale parents never leak
+        for k in list(stack.keys()):
+            if k >= depth:
+                del stack[k]
+
         if clean_name in SKIP_NAMES:
             continue
 
+        # Skip placeholder tokens like <module>, <Module>, {inc,src}, or invalid Windows chars
+        if INVALID_CHARS_RE.search(clean_name):
+            continue
+
         stack[depth] = clean_name
-        # Clear deeper levels
-        for k in list(stack.keys()):
-            if k > depth:
-                del stack[k]
 
         if is_dir:
-            rel_path = Path(*(stack[i] for i in sorted(stack.keys())))
+            parts = [stack[i] for i in sorted(stack.keys())]
+            # Guard against nested entries missing a skipped parent
+            if len(parts) != depth + 1:
+                continue
+            rel_path = Path(*parts)
+            if rel_path in SKIP_REL_PATHS:
+                continue
+            if any(INVALID_CHARS_RE.search(p) for p in parts):
+                continue
             dirs.append(rel_path)
 
     return dirs

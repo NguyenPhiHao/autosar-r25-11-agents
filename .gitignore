@@ -1,11 +1,25 @@
+# Environment & secrets
 env/.env
 env/.venv/
+.env
+.venv/
+
+# Python cache
 __pycache__/
-*.pyc
-agents/autosar-docs/**/*.pdf
-*.o
-*.elf
-*.bin
-*.hex
-*.map
+*.py[cod]
+*.egg-info/
+
+# Local 0-token preprocessing cache (not final output)
+docs/database/
+
+# Build artifacts
+autosar-r25-11/STM32F407VG/Build/out/
+build/
+
+# OS / Editor temp files
 .DS_Store
+Thumbs.db
+desktop.ini
+~$*.xlsx
+*.tmp
+nul*
